@@ -34,7 +34,12 @@ NOTEBOOKS_DIR = ROOT_DIR / "notebooks"
 REPORTS_DIR = ROOT_DIR / "reports"
 
 LIMIAR_DECISAO = 0.5
+# Configurações de treinamento
+RANDOM_STATE = 42
+CV_FOLDS = 5
 
+TEST_SIZE = 0.20
+VALIDATION_SIZE = 0.20
 
 # Criação dos diretórios de saída
 def create_directories():
