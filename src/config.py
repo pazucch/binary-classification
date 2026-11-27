@@ -33,6 +33,8 @@ PREDICTIONS_DIR = OUTPUTS_DIR / "predictions"
 NOTEBOOKS_DIR = ROOT_DIR / "notebooks"
 REPORTS_DIR = ROOT_DIR / "reports"
 
+LIMIAR_DECISAO = 0.5
+
 
 # Criação dos diretórios de saída
 def create_directories():
