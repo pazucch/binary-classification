@@ -22,3 +22,5 @@ Thumbs.db
 
 /models/*
 !/models/.gitkeep
+
+.pytest_cache/
