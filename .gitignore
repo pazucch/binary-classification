@@ -19,3 +19,6 @@ data/processed/
 
 .DS_Store
 Thumbs.db
+
+/models/*
+!/models/.gitkeep
