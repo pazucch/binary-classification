@@ -12,7 +12,7 @@ from src.evaluation.final_evaluation import (
     etapa2_avaliar_teste,
 )
 
-def main():
+def main(gerar_shap=True):
     """Executa a avaliação final dos modelos treinados."""
 
     inicio = perf_counter()
@@ -34,7 +34,7 @@ def main():
         cortes=CORTES_MANUAIS,
         limiar=LIMIAR_DECISAO,
         largura_intervalo=10,
-        gerar_shap=True,
+        gerar_shap=gerar_shap,
     )
 
     duracao = perf_counter() - inicio

@@ -13,7 +13,7 @@ from src.models.training import etapa1_treinar_e_validar
 from src.models.persistence import salvar_resultados
 
 
-def main():
+def main(n_jobs=-1):
     """Executa o treinamento e a validação dos modelos."""
 
     inicio = perf_counter()
@@ -35,7 +35,7 @@ def main():
         cv_folds=CV_FOLDS,
         limiar=LIMIAR_DECISAO,
         largura_intervalo=10,
-        n_jobs=-1,
+        n_jobs=n_jobs,
     )
 
     print("\nSalvando os modelos treinados...")
