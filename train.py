@@ -6,6 +6,8 @@ from src.config import (
     create_directories,
 )
 
+from src.data.exporter import exportar_csv_das_bases
+
 from src.data.loader import obter_dados
 
 from src.models.training import etapa1_treinar_e_validar
@@ -27,6 +29,9 @@ def main(n_jobs=-1):
     print("\nCarregando os conjuntos de dados...")
 
     datasets = obter_dados()
+
+    print("Exportando bases tratadas...")
+    exportar_csv_das_bases(datasets)
 
     print("\nIniciando treinamento e validação...")
 

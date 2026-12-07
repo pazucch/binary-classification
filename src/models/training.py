@@ -387,8 +387,12 @@ def etapa1_treinar_e_validar(
             largura_intervalo=largura_intervalo,
         )
 
+        info_sem_df = {
+            k: v for k, v in info.items() if k != "df"
+        }
+
         resultados[dominio] = {
-            "info": info,
+            "info": info_sem_df,
 
             "modelo": gs_best.best_estimator_,
 
@@ -405,7 +409,7 @@ def etapa1_treinar_e_validar(
             "y_test": dados["y_test"].to_numpy(),
 
             "p_val": resultado["probs_val"][melhor],
-
+            
             "tabela_val": tabela,
         }
 
