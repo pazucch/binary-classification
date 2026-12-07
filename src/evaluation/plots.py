@@ -16,7 +16,7 @@ from sklearn.metrics import (
 from src.config import LIMIAR_DECISAO
 
 
-def plot_curvas(y, probs_por_modelo, titulo, arquivo=None):
+def plot_curvas(y, probs_por_modelo, titulo, arquivo=None, mostrar=False):
     """Gera as curvas ROC e Precision-Recall dos modelos."""
 
     fig, (a1, a2) = plt.subplots(
@@ -92,7 +92,8 @@ def plot_curvas(y, probs_por_modelo, titulo, arquivo=None):
             bbox_inches="tight",
         )
 
-    plt.show()
+    if mostrar:
+        plt.show()
     plt.close(fig)
 
 
@@ -102,6 +103,7 @@ def plot_matrizes(
     titulo,
     limiar=LIMIAR_DECISAO,
     arquivo=None,
+    mostrar=False
 ):
     """Gera as matrizes de confusão dos modelos."""
 
@@ -143,6 +145,6 @@ def plot_matrizes(
             dpi=150,
             bbox_inches="tight",
         )
-
-    plt.show()
+    if mostrar:
+        plt.show()
     plt.close(fig)

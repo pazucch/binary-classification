@@ -141,6 +141,7 @@ def analisar_pontos_corte(
     arquivo_png=None,
     denominador_vermelho="positivos",
     mostrar_rotulos=True,
+    mostrar=False
 ):
     """Analisa a distribuição das probabilidades previstas."""
 
@@ -289,12 +290,19 @@ def analisar_pontos_corte(
             if b - a <= 0:
                 continue
 
+            pct_pos_faixa = linha["% positivos na faixa (÷ N da faixa)"]
+            txt_pos = (
+                f"{pct_pos_faixa:.1f}% positivos"
+                if pd.notna(pct_pos_faixa)
+                else "N/A"
+            )
+            
             ax.text(
                 (a + b) / 2,
                 ylim_max * 0.97,
                 f"{linha['Faixa']}\n"
                 f"{linha['% da população (÷ N total)']:.1f}% da pop.\n"
-                f"{linha['% positivos na faixa (÷ N da faixa)']:.1f}% positivos",
+                f"{txt_pos}",
                 ha="center",
                 va="top",
                 fontsize=9,
@@ -346,7 +354,8 @@ def analisar_pontos_corte(
             bbox_inches="tight",
         )
 
-    plt.show()
+    if mostrar:
+        plt.show()
     plt.close(fig)
 
     if tabela is not None:

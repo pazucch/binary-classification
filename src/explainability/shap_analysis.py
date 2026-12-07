@@ -123,7 +123,10 @@ def gerar_tabela_importancia(
         else:
             corr = np.nan
 
-        if corr > 0.1:
+        if np.isnan(corr):
+            sentido = "sem variação"
+
+        elif corr > 0.1:
 
             sentido = "valores ALTOS aumentam a saída"
 
@@ -154,6 +157,7 @@ def grafico_shap(
     seed=RANDOM_STATE,
     arquivo=None,
     arquivo_tabela=None,
+    mostrar=False
 ):
     """Gera o gráfico SHAP do modelo selecionado."""
 
@@ -257,7 +261,8 @@ def grafico_shap(
             bbox_inches="tight",
         )
 
-    plt.show()
+    if mostrar:
+        plt.show()
     plt.close(fig)
 
     # Gera a tabela de interpretação
