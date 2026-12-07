@@ -1,127 +1,149 @@
 # Classificação Binária — Machine Learning
 
-[In english](#binary-classification--machine-learning)
+[Read in English](#binary-classification--machine-learning)
 
 ## Visão Geral
 
-Este projeto acadêmico tem como objetivo treinar, comparar e avaliar modelos de classificação binária em três diferentes áreas: finanças, saúde e comunicação.
+Projeto acadêmico modular em Python para treinar, comparar e avaliar modelos de classificação binária em três domínios distintos: **finanças**, **saúde** e **comunicação**.
 
-O projeto aborda o pré-processamento de dados, a validação de modelos, a seleção de limiares de decisão, a avaliação de desempenho e a explicabilidade dos modelos.
+O pipeline cobre pré-processamento sem vazamento de dados, validação cruzada, política de decisão em três faixas (`t1` e `t2`), avaliação no conjunto de teste, explicabilidade com SHAP e testes automatizados.
 
-## Tecnologias
+> O relatório técnico completo em PDF (metodologia, análise dos cortes, resultados e explicabilidade SHAP) está disponível na pasta [`reports/`](reports/).
 
-- Python
-- Jupyter Notebook
-- Google Colab
-- SHAP
+## Estrutura do Projeto
 
-## Bases de Dados
+```text
+├── data/            # Bases brutas (raw) e tratadas (processed)
+├── models/          # Modelos e resultados serializados (.joblib)
+├── notebooks/       # Notebook demonstrativo do pipeline completo
+├── outputs/         # Gráficos (.png), métricas (.csv) e predições (.csv)
+├── reports/         # Relatório técnico completo em PDF
+├── src/             # Código-fonte modular (data, preprocessing, models, evaluation, thresholds, explainability)
+├── tests/           # Testes automatizados com pytest
+├── train.py         # Etapa 1: pré-processamento, treino e validação
+└── evaluate.py      # Etapa 2: avaliação final no teste e análise SHAP
+```
 
-| Área        | Base de Dados         | Objetivo da Classificação |
-| ----------- | --------------------- | ------------------------- |
-| Finanças    | Credit Card Default   | Previsão de inadimplência |
-| Saúde       | Pima Indians Diabetes | Previsão de diabetes      |
-| Comunicação | SMS Spam Collection   | Detecção de spam          |
+## Bases de Dados e Resultados (Teste)
 
-## Metodologia
-
-1. Carregamento e pré-processamento dos dados.
-2. Treinamento e comparação dos modelos.
-3. Validação cruzada e análise de desempenho.
-4. Seleção dos limiares de decisão.
-5. Avaliação final no conjunto de teste.
-6. Explicabilidade dos modelos e visualização dos resultados.
+| Domínio | Base de Dados | Melhor Modelo | AUC-ROC | AP | Cortes (`t1` / `t2`) |
+| --- | --- | --- | :---: | :---: | :---: |
+| Finanças | Credit Card Default | Random Forest | 0.7737 | 0.5555 | 0.15 / 0.70 |
+| Saúde | Pima Indians Diabetes | Random Forest | 0.8226 | 0.7083 | 0.15 / 0.70 |
+| Comunicação | SMS Spam Collection | Regressão Logística | 0.9881 | 0.9600 | 0.10 / 0.90 |
 
 ## Estratégia de Limiares de Decisão
 
-O projeto implementa uma abordagem de duplo limiar para dividir as previsões em três categorias:
+Os modelos utilizam dois pontos de corte calibrados exclusivamente na validação (preservando o conjunto de teste):
 
-- **Negativo automático:** probabilidade inferior a `t1`.
-- **Revisão manual:** probabilidade entre `t1` (inclusive) e `t2` (exclusive).
-- **Positivo automático:** probabilidade igual ou superior a `t2`.
-
-Os limiares são selecionados com base nos resultados da validação, preservando o conjunto de teste para a avaliação final.
+- **Negativo automático:** probabilidade `< t1`
+- **Análise manual:** `t1 <=` probabilidade `< t2`
+- **Positivo automático:** probabilidade `>= t2`
 
 ## Como Executar
 
-1. Baixe ou clone este repositório.
-2. Abra o arquivo `binary_classification.ipynb` no Google Colab.
-3. Execute as células iniciais para configurar o ambiente.
-4. Carregue as bases de dados solicitadas.
-5. Execute a etapa de treinamento e validação dos modelos.
-6. Revise os limiares de decisão.
-7. Execute a avaliação final e exporte os resultados gerados.
+1. Clone o repositório e instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Execute o treinamento e a validação (Etapa 1):
+   ```bash
+   python train.py
+   ```
+3. *(Opcional)* Ajuste os limiares `t1` e `t2` em `src/config.py` com base nos gráficos e tabelas gerados em `outputs/`.
+4. Execute a avaliação final no conjunto de teste e o SHAP (Etapa 2):
+   ```bash
+   python evaluate.py
+   ```
+5. Para rodar os testes automatizados:
+   ```bash
+   python -m pytest
+   ```
+
+> Também é possível acompanhar todo o fluxo de forma visual em `notebooks/pipeline_completo.ipynb`.
+
+## Tecnologias
+
+Python · Scikit-learn · Pandas · Matplotlib · SHAP · Pytest · Jupyter Notebook
 
 ## Fontes das Bases de Dados
 
 - [Default of Credit Card Clients — Kaggle](https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset)
-- [Pima Indians Diabetes — OpenML](https://www.openml.org/search?type=data&sort=runs&id=43483&status=active)
+- [Pima Indians Diabetes — Kaggle / UCI](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database)
 - [SMS Spam Collection — UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
 
-## Contexto Acadêmico
-
-Este projeto foi desenvolvido como parte de um trabalho acadêmico envolvendo classificação binária e avaliação de modelos de aprendizado de máquina.
+---
 
 # Binary Classification — Machine Learning
 
-[Em português](#classificação-binária--machine-learning)
+[Ler em português](#classificação-binária--machine-learning)
 
 ## Overview
 
-This academic project focuses on training, comparing, and evaluating binary classification models across three different domains: finance, healthcare, and communication.
+Modular academic Python project to train, compare, and evaluate binary classification models across three domains: **finance**, **healthcare**, and **communication**.
 
-The project covers data preprocessing, model validation, decision threshold selection, performance evaluation, and model explainability.
+The pipeline covers leakage-free preprocessing, cross-validation, a three-zone decision policy (`t1` and `t2`), final test-set evaluation, SHAP explainability, and automated tests.
 
-## Technologies
+> The full technical report in PDF (methodology, threshold analysis, results, and SHAP explainability) is available in the [`reports/`](reports/) folder.
 
-- Python
-- Jupyter Notebook
-- Google Colab
-- SHAP
+## Project Structure
 
-## Datasets
+```text
+├── data/            # Raw and processed datasets
+├── models/          # Serialized models and validation artifacts (.joblib)
+├── notebooks/       # End-to-end pipeline showcase notebook
+├── outputs/         # Figures (.png), metrics (.csv), and predictions (.csv)
+├── reports/         # Full technical report in PDF
+├── src/             # Modular source code (data, preprocessing, models, evaluation, thresholds, explainability)
+├── tests/           # Automated test suite with pytest
+├── train.py         # Stage 1: preprocessing, training, and validation
+└── evaluate.py      # Stage 2: final test evaluation and SHAP analysis
+```
 
-| Domain        | Dataset               | Classification Task |
-| ------------- | --------------------- | ------------------- |
-| Finance       | Credit Card Default   | Default prediction  |
-| Healthcare    | Pima Indians Diabetes | Diabetes prediction |
-| Communication | SMS Spam Collection   | Spam detection      |
+## Datasets & Results (Test Set)
 
-## Methodology
-
-1. Data loading and preprocessing.
-2. Model training and comparison.
-3. Cross-validation and performance analysis.
-4. Decision threshold selection.
-5. Final evaluation on the test set.
-6. Model explainability and result visualization.
+| Domain | Dataset | Best Model | AUC-ROC | AP | Thresholds (`t1` / `t2`) |
+| --- | --- | --- | :---: | :---: | :---: |
+| Finance | Credit Card Default | Random Forest | 0.7737 | 0.5555 | 0.15 / 0.70 |
+| Healthcare | Pima Indians Diabetes | Random Forest | 0.8226 | 0.7083 | 0.15 / 0.70 |
+| Communication | SMS Spam Collection | Logistic Regression | 0.9881 | 0.9600 | 0.10 / 0.90 |
 
 ## Decision Threshold Strategy
 
-The project implements a dual-threshold approach to divide predictions into three categories:
+Predictions are split into three decision zones using thresholds calibrated strictly on the validation set:
 
-- **Automatic negative:** Probability below `t1`.
-- **Manual review:** Probability between `t1` (inclusive) and `t2` (exclusive).
-- **Automatic positive:** Probability equal to or above `t2`.
-
-Thresholds are selected based on validation results, preserving the test set for final evaluation.
+- **Automatic negative:** probability `< t1`
+- **Manual review:** `t1 <=` probability `< t2`
+- **Automatic positive:** probability `>= t2`
 
 ## Getting Started
 
-1. Download or clone this repository.
-2. Open `binary_classification.ipynb` in Google Colab.
-3. Run the initial cells to configure the environment.
-4. Upload the required datasets when prompted.
-5. Run the model training and validation stage.
-6. Review the decision thresholds.
-7. Run the final evaluation and export the generated results.
+1. Clone the repository and install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Run training and validation (Stage 1):
+   ```bash
+   python train.py
+   ```
+3. *(Optional)* Adjust `t1` and `t2` thresholds in `src/config.py` using the validation artifacts generated in `outputs/`.
+4. Run final test evaluation and SHAP analysis (Stage 2):
+   ```bash
+   python evaluate.py
+   ```
+5. Run the automated test suite:
+   ```bash
+   python -m pytest
+   ```
+
+> You can also inspect the full workflow visually in `notebooks/pipeline_completo.ipynb`.
+
+## Technologies
+
+Python · Scikit-learn · Pandas · Matplotlib · SHAP · Pytest · Jupyter Notebook
 
 ## Dataset Sources
 
 - [Default of Credit Card Clients — Kaggle](https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset)
-- [Pima Indians Diabetes — OpenML](https://www.openml.org/search?type=data&sort=runs&id=43483&status=active)
+- [Pima Indians Diabetes — Kaggle / UCI](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database)
 - [SMS Spam Collection — UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
-
-## Academic Context
-
-This project was developed as part of an academic assignment involving binary classification and machine learning model evaluation.
