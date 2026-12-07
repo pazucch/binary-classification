@@ -1,0 +1,9 @@
+Característica,Média |SHAP|,Correlação valor×SHAP,Leitura
+Glucose,0.1380464848658263,0.9551250296367779,valores ALTOS aumentam a saída
+BMI,0.06314202641759871,0.9587010084563488,valores ALTOS aumentam a saída
+Age,0.05185949462660238,0.7991039094413787,valores ALTOS aumentam a saída
+DiabetesPedigreeFunction,0.039293720889166814,0.8156570596868953,valores ALTOS aumentam a saída
+Insulin,0.02073749236309451,0.5705269191174869,valores ALTOS aumentam a saída
+Pregnancies,0.020490183780349905,0.8108108809757314,valores ALTOS aumentam a saída
+SkinThickness,0.01290142648323451,0.8577104953827462,valores ALTOS aumentam a saída
+BloodPressure,0.007238348480855844,0.26433797405933285,valores ALTOS aumentam a saída

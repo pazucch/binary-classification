@@ -1,0 +1,11 @@
+Característica,Média |SHAP|,Correlação valor×SHAP,Leitura
+to,0.18725501747086093,0.9999999999999987,valores ALTOS aumentam a saída
+call,0.1725985422009717,0.9999999999999972,valores ALTOS aumentam a saída
+my,0.13582056855889107,-1.0,valores ALTOS diminuem a saída
+now,0.11688563789184146,0.9999999999999964,valores ALTOS aumentam a saída
+me,0.11040417114263823,-1.0,valores ALTOS diminuem a saída
+that,0.10851152507004969,-1.0,valores ALTOS diminuem a saída
+it,0.09460864525523884,-1.0,valores ALTOS diminuem a saída
+your,0.08894794899515807,0.9999999999999962,valores ALTOS aumentam a saída
+can,0.08473264759907881,-0.9999999999999993,valores ALTOS diminuem a saída
+free,0.08178202631412507,0.9999999999999983,valores ALTOS aumentam a saída

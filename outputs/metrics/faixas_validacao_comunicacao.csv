@@ -1,0 +1,4 @@
+Faixa,Regra,N,% da população (÷ N total),Positivos (n),Negativos (n),% positivos na faixa (÷ N da faixa),% negativos na faixa (÷ N da faixa)
+Negativa automática,prob < 10.00%,881,85.20309477756287,7,874,0.7945516458569807,99.20544835414302
+Análise manual,10.00% <= prob < 90.00%,89,8.607350096711798,60,29,67.41573033707866,32.58426966292135
+Positiva automática,prob >= 90.00%,64,6.189555125725338,64,0,100.0,0.0

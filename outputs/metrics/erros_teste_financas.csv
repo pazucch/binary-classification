@@ -1,0 +1,2 @@
+N total,Total de positivos,Total de negativos,FN automáticos (n),FN / total de positivos (%),FN / instâncias da faixa negativa automática (%),FP automáticos (n),FP / total de negativos (%),FP / instâncias da faixa positiva automática (%)
+6000,1327,4673,280,21.10022607385079,9.437141894169194,39,0.8345816392039375,20.634920634920636

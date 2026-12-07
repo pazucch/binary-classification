@@ -53,51 +53,42 @@ CORTES_MANUAIS = {
             "Na validação, a redução de t1 de 0,20 para 0,15 "
             "diminuiu a proporção de inadimplentes na faixa "
             "negativa automática de 34,44% para 21,10% dos casos "
-            "positivos. Essa redução aumenta o volume encaminhado "
-            "para análise manual, que passa a representar "
-            "aproximadamente 46,76% da população. "
-            "O par proposto prioriza a redução de falsos negativos "
-            "em relação à política anterior, sem eliminar a "
-            "necessidade de revisão humana."
+            "positivos (280 FN). Com t2 = 0,70, a faixa positiva "
+            "automática concentra 2,82% da população (36 FP, 0,77% "
+            "dos negativos) e a análise manual representa 46,76% "
+            "dos casos, priorizando a redução de falsos negativos "
+            "sem eliminar a revisão humana."
         ),
     },
 
     "saude": {
-        "t1": 0.20,
-        "t2": 0.80,
+        "t1": 0.15,
+        "t2": 0.70,
         "justificativa": (
-            "Os cortes foram definidos considerando a importância "
-            "de não descartar automaticamente possíveis casos de "
-            "diabetes e de limitar os encaminhamentos positivos "
-            "indevidos. Na validação, a elevação de t2 de 0,70 "
-            "para 0,80 reduziu os falsos positivos de quatro para "
-            "um, enquanto a faixa positiva automática passou de "
-            "30,52% para 24,68% dos casos. A mudança aumenta a "
-            "participação da análise manual. "
-            "Como a base utilizada apresenta indícios de possível "
-            "vazamento de alvo, esses resultados devem ser "
-            "interpretados com cautela, e o modelo não deve ser "
-            "considerado uma ferramenta diagnóstica."
+            "Os cortes priorizam evitar o descarte automático de "
+            "possíveis casos de diabetes e limitar encaminhamentos "
+            "positivos indevidos. Na validação, t1 = 0,15 manteve "
+            "zero falsos negativos na faixa negativa automática "
+            "(25,97% da população), enquanto t2 = 0,70 automatizou "
+            "12,34% dos casos como positivos com apenas dois falsos "
+            "positivos (2,00% dos negativos). Os 61,69% restantes "
+            "seguem para análise manual, preservando a segurança "
+            "clínica em um problema de triagem."
         ),
     },
 
     "comunicacao": {
         "t1": 0.10,
-        "t2": 0.75,
+        "t2": 0.90,
         "justificativa": (
             "Os cortes buscam automatizar a classificação da "
-            "maior parte das mensagens, reservando uma faixa "
-            "intermediária para os casos de maior incerteza. "
-            "Na validação, 84,84% das mensagens ficaram na faixa "
-            "negativa automática, 4,66% foram encaminhadas para "
-            "análise manual e 10,49% ficaram na faixa positiva "
-            "automática. Não houve falsos positivos entre as "
-            "mensagens classificadas automaticamente como spam, "
-            "embora oito mensagens de spam tenham sido "
-            "classificadas automaticamente como legítimas. "
-            "A política prioriza a redução de bloqueios indevidos "
-            "sem eliminar completamente o risco de mensagens "
-            "indesejadas passarem pela classificação automática."
+            "grande maioria das mensagens sem bloquear mensagens "
+            "legítimas indevidamente. Na validação (após remoção "
+            "de mensagens duplicadas), t1 = 0,10 alocou 85,20% "
+            "das mensagens na faixa negativa automática com sete "
+            "falsos negativos (5,34% dos spams), enquanto t2 = 0,90 "
+            "classificou 6,19% como spam automático com zero falsos "
+            "positivos, restando 8,61% para análise manual."
         ),
     },
 }
