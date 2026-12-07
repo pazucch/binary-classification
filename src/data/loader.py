@@ -36,10 +36,29 @@ def carregar_financas():
     }
 
 
+COLUNAS_SAUDE = [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Outcome",
+]
+
 def carregar_saude():
     """Carrega e prepara a base de dados de saúde."""
 
     df = pd.read_csv(HEALTH_DATA_PATH)
+
+    if "Outcome" not in df.columns:
+        df = pd.read_csv(
+            HEALTH_DATA_PATH,
+            header=None,
+            names=COLUNAS_SAUDE,
+        )
 
     colunas_com_zeros_invalidos = [
         "Glucose",
@@ -82,6 +101,8 @@ def carregar_comunicacao():
         names=["label", "message"],
     )
 
+    df = df.drop_duplicates(subset=["message"]).reset_index(drop=True)
+
     df["label"] = df["label"].map({
         "spam": 1,
         "ham": 0,
@@ -112,7 +133,7 @@ def obter_dados():
     """Carrega e reúne todas as bases de dados do projeto."""
 
     return {
-        "Finanças": carregar_financas(),
-        "Saúde": carregar_saude(),
-        "Comunicação": carregar_comunicacao(),
+        "financas": carregar_financas(),
+        "saude": carregar_saude(),
+        "comunicacao": carregar_comunicacao(),
     }

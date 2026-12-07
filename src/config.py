@@ -42,7 +42,7 @@ TEST_SIZE = 0.20
 VALIDATION_SIZE = 0.20
 
 CORTES_MANUAIS = {
-    "Finanças": {
+    "financas": {
         "t1": 0.15,
         "t2": 0.70,
         "justificativa": (
@@ -62,7 +62,7 @@ CORTES_MANUAIS = {
         ),
     },
 
-    "Saúde": {
+    "saude": {
         "t1": 0.20,
         "t2": 0.80,
         "justificativa": (
@@ -81,7 +81,7 @@ CORTES_MANUAIS = {
         ),
     },
 
-    "Comunicação": {
+    "comunicacao": {
         "t1": 0.10,
         "t2": 0.75,
         "justificativa": (
