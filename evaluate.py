@@ -1,5 +1,8 @@
 from time import perf_counter
 
+import matplotlib
+matplotlib.use("Agg")
+
 from src.config import (
     CORTES_MANUAIS,
     LIMIAR_DECISAO,
